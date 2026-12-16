@@ -280,16 +280,6 @@
         container-type: inline-size;
       }
       #pickMatchups { width: 100%; height: 100%; image-rendering: pixelated; }
-      .affinity {
-        position: absolute;
-        top: 54%;
-        width: 100%;
-        transform: translateY(-50%);
-        text-align: center;
-        font: 700 4.1cqw DuelDot, sans-serif;
-        text-shadow: 0 3px #030819;
-      }
-      .affinity b { display: block; font-size: 1.36em; color: var(--gold); }
       #picks { position: absolute; inset: 0; }
       #picks button {
         position: absolute;
@@ -1353,7 +1343,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
       <h2><span>属性を選択</span><span class="num">SELECT</span></h2>
       <div class="element-wheel">
         <canvas id="pickMatchups" width="160" height="146" role="img" aria-label="炎は木に、木は水に、水は炎に強い"></canvas>
-        <div class="affinity">矢印の方向に<b>強い！</b></div>
         <div id="picks"></div>
       </div>
       <div class="note">相手も同時に選ぶ。決まるまで、お互いの選択は見えない。</div>
