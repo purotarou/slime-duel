@@ -596,7 +596,7 @@ CPU戦とストーリーで、自分のHPの「H」を10回連続で押すと、
 
 ## ローカル開発
 
-SlimeDuel.html を開いて遊ぶ。公開用の index.html はこのビルド成果物。開発用 index.html はバンドル前の画面テンプレート。
+SlimeDuel.html を開いて遊ぶ。公開用は `public/` の中身（index.html と曲）で、どちらも build.mjs が作る。開発用 index.html はバンドル前の画面テンプレート。
 
 - 基本HP 260、属性倍率は有利1.06、不利0.94、自属性技1.1。MP初期値10、ラウンドごとに2回復。
 - 通常対戦の舞台は stadium.js（厚い床・客席・観客）と relay.js（大型ビジョン）。ビジョンは別カメラの中継を20コマ/秒で配列テクスチャに録り、技の後にスローのリプレイ、決着で WIN / LOSE を映す。2面は2体の中間を挟んで向かい合い、相手の側からも同じように見える。ビジョンは客席に埋め込んだ台（stadium.js の `buildBooth`）に載せ、その幅には客席と観客を置かない。観客は頂点シェーダーで動き、crowd.js の反応で技の強さと強化の種類ごとに跳び方・腕・服の色が変わる（`stage.crowd.react`）。客席と電光の帯は、ビジョンの区画の両端の壁（`addWalls`）で途切れ、台と画面は帯より奥のくぼみに収める。反応するのは一部の客だけで、拍もそろえない。
@@ -607,7 +607,9 @@ SlimeDuel.html を開いて遊ぶ。公開用の index.html はこのビルド�
 - ローカルサーバーでの対戦は Node.js 22 以降で `node server.mjs` を起動。同一ネットワークに配信する場合は `node server.mjs --lan`。こちらはサーバー側で対戦を管理する。
 - `node online-shot.mjs` で2画面の対戦テスト。`--peer` でPeerJSを使う。
 
-- `node build.mjs` … `index.html` と JS（three.js を含む）をまとめて `SlimeDuel.html` を作る
+- `node build.mjs` … `index.html` と JS（three.js を含む）をまとめて `SlimeDuel.html` と `public/` を作る
+- 軽くするための仕組み（見た目は変えない）：`bloom.js` は光のにじみを最後の出力と一緒に重ね、全画面の重ね描きを1回減らす。`woff2.mjs` は書体を字形のまま圧縮する（`DotGothic16-Regular.woff2` を消すと作り直す）。`scene.js` の `keepShaders` は一度作ったシェーダーを残し、`openEasel` は肖像の描画器を使い回す。景色の影を使い回す方法は、測ると遅くなったので採用していない
+- `reset-once.js` の `version` は変えない。変えると、今の公開版で遊んでいる人の記録がまた消える
 - `scene.js` … スタジアムとスライムのボクセル、演出。`camera.js` … 待っている間に視点を切り替えるカメラ。`fx.js` … 強化カードと状態変化の演出。`magic.js` … 詠唱カメラと各魔法。`staff-action.js` … 9章の魔女が杖で殴る動き。詠唱の帯は体の大きさに合わせ、色は技の属性で変わる。`icons.js` … UI のアイコン。`main.js` … 画面と試合の流れ。`rules.js` … ルール
 - `node --test rules.test.mjs cards.test.mjs models.test.mjs` … ルール、追加82種、抽選割合、CPU同士と無作為の自動対戦、通信対戦の検証
 - `cards.js` … 追加82種の定義と回復・復活の共通処理。`card-icons.js` … カードごとのアイコン
@@ -654,4 +656,4 @@ SlimeDuel.html を開いて遊ぶ。公開用の index.html はこのビルド�
 | `cues.js` | 演出の時刻に合わせて音を鳴らす |
 | `audio/music`・`audio/sfx` | 音源（m4a） |
 
-`build.mjs` は音源を HTML の末尾に埋め込みます。ゲームは音源の読み込みを待たずに動き出します。曲を差し替えるときは、頭の1秒を末尾に重ねたファイルを作り、`audio.js` の `SONGS` に元の長さを書きます。確認は `node --test audio.test.mjs` と、ビルド後の `node audio-shot.mjs`。
+手元用の `SlimeDuel.html` には、`build.mjs` が音源を全部 HTML の末尾に埋め込みます。公開用の `public/` ではタイトル曲と効果音だけを埋め込み、残りの曲は `public/audio/music` から読みます。遊び始められるようになった後、裏で全曲を読んでおくので、途中で通信が切れても曲は止まりません。どちらも、音源の読み込みを待たずに動き出します。曲を差し替えるときは、頭の1秒を末尾に重ねたファイルを作り、`audio.js` の `SONGS` に元の長さを書きます。確認は `node --test audio.test.mjs` と、ビルド後の `node audio-shot.mjs`。
