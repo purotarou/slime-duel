@@ -156,3 +156,25 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+音源（すべて CC0 1.0 / パブリックドメイン。OpenGameArt.org の配布ページで 2026-12-26 に確認。音量をそろえ、曲は継ぎ目なく回るよう加工し、AACに変換）
+Audio: all CC0 1.0 (public domain dedication). Loudness-matched, loop-prepared and re-encoded.
+曲 / Music
+- JRPG Pack 1 Exploration by Juhani Junkala / SubspaceAudio: Grasslands (map), Prairie Nights (plains) https://opengameart.org/content/jrpg-pack-1-exploration
+- JRPG Pack 2 Towns by Juhani Junkala: Bazaar (shop), Where Time Stands Still (forest) https://opengameart.org/content/jrpg-pack-2-towns
+- JRPG Pack 3 Evil by Juhani Junkala: Catacombs (graves), Apocalypse (throne) https://opengameart.org/content/jrpg-pack-3-evil
+- JRPG Pack 5 Action by Juhani Junkala: Preparing For Battle (castle), Army Approaching (falls), Encounter With The Witches (gate) https://opengameart.org/content/jrpg-pack-5-action
+- "Boss Battle Music" (Epic Boss Battle) by Juhani Junkala (final) https://opengameart.org/content/boss-battle-music
+- "Boss Battle Theme" by CleytonKauffman (volcano) https://opengameart.org/content/boss-battle-theme
+- "New Sunrise" by nene (title) https://opengameart.org/content/new-sunrise
+- "Treasure Hunter" by TAD (village) https://opengameart.org/content/treasure-hunter
+- "Determined Pursuit" by Emma_MA (temple) https://opengameart.org/content/determined-pursuit-epic-orchestra-loop
+- "Battle Theme A" by cynicmusic (stadium) https://opengameart.org/content/battle-theme-a
+- "Victory Fanfare Short" by cynicmusic (win) https://opengameart.org/content/victory-fanfare-short
+- "Sad Game Over" by Emma_MA (lose) https://opengameart.org/content/sad-game-over
+効果音 / Sound effects
+- 80 CC0 RPG SFX, 40 CC0 water / splash / slime SFX, 100 CC0 SFX, 100 CC0 SFX #2 by rubberduck
+  https://opengameart.org/content/80-cc0-rpg-sfx https://opengameart.org/content/40-cc0-water-splash-slime-sfx https://opengameart.org/content/100-cc0-sfx https://opengameart.org/content/100-cc0-sfx-2
+- 50 RPG sound effects, Interface Sounds, 54 Casino sound effects by Kenney
+  https://opengameart.org/content/50-rpg-sound-effects https://opengameart.org/content/interface-sounds https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
